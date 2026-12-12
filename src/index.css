@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+:root { color-scheme: light; }
+html, body, #root { height: 100%; }
+body {
+  font-family: Inter, ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #1c2b23;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card { @apply bg-white rounded-2xl shadow-card border border-[#ece6da]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-forest-700 text-white hover:bg-forest-800 active:bg-forest-900; }
+  .btn-wood { @apply btn bg-wood-500 text-white hover:bg-wood-600; }
+  .btn-ghost { @apply btn bg-white text-forest-800 border border-[#e2dccf] hover:bg-forest-50; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .label { @apply text-xs font-semibold uppercase tracking-wider text-[#7c8b82]; }
+  .input { @apply w-full rounded-xl border border-[#e2dccf] bg-white px-3 py-2 text-sm outline-none focus:border-forest-400 focus:ring-2 focus:ring-forest-100; }
+  .h-title { @apply font-serif text-2xl md:text-3xl font-bold text-forest-900; }
+}
+
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #d8d0c0; border-radius: 3px; }

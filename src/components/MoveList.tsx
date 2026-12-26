@@ -14,8 +14,14 @@ interface Props {
 export default function MoveList({ sans, current, onSelect, classes, startMoveNumber = 1, startsWithBlack = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = ref.current?.querySelector('[data-active="true"]');
-    el?.scrollIntoView({ block: 'nearest' });
+    // Chỉ cuộn bên trong khung biên bản – không dùng scrollIntoView vì nó kéo cả trang
+    const box = ref.current;
+    const el = box?.querySelector<HTMLElement>('[data-active="true"]');
+    if (!box || !el) return;
+    const top = el.offsetTop; // box là "relative" nên offsetTop tính theo khung
+    const bottom = top + el.offsetHeight;
+    if (top < box.scrollTop) box.scrollTop = top;
+    else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
   }, [current]);
 
   const rows: { no: number; w?: number; b?: number }[] = [];
@@ -53,7 +59,7 @@ export default function MoveList({ sans, current, onSelect, classes, startMoveNu
   };
 
   return (
-    <div ref={ref} className="max-h-72 overflow-y-auto scroll-thin">
+    <div ref={ref} className="relative max-h-72 overflow-y-auto scroll-thin">
       {rows.length === 0 && <p className="text-sm text-[#8a978f] p-2">Chưa có nước đi nào.</p>}
       {rows.map((r) => (
         <div key={r.no} className="grid grid-cols-[2.2rem_1fr_1fr] items-center text-sm odd:bg-[#faf8f3]">
